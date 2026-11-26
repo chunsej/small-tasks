@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お仕事ガチャ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background: #7fffd4;
+    color: #344B4B;
+    padding: 25px 16px 40px;
+}
+
+.container {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ヘッダー */
+
+.header {
+    text-align: center;
+    padding: 35px 10px 25px;
+}
+
+.header-icon {
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: 900;
+    color: #315B5B;
+    margin: 0;
+    letter-spacing: 2px;
+    text-shadow: 2px 3px 0 rgba(255,255,255,0.7);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #527979;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* メインカード */
+
+.main-card {
+    background: rgba(255,255,255,0.88);
+    border-radius: 28px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(60,120,110,0.12);
+    border: 3px solid rgba(255,255,255,0.8);
+}
+
+.gacha-icon {
+    font-size: 76px;
+    margin: 5px 0 15px;
+}
+
+.main-message {
+    font-size: 19px;
+    font-weight: 900;
+    color: #456C68;
+    margin-bottom: 8px;
+}
+
+.main-description {
+    font-size: 13px;
+    color: #829B91;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* ガチャボタン */
+
+.gacha-button {
+    display: block;
+    width: 100%;
+    padding: 18px 10px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #FFCA58, #FFA94F);
+    color: #60472D;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 6px 0 #DE9141;
+    transition: 0.15s;
+}
+
+.gacha-button:hover {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #DE9141;
+}
+
+.gacha-button:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+
+.button-note {
+    font-size: 11px;
+    color: #A1B1A7;
+    margin-top: 17px;
+}
+
+/* 記録エリア */
+
+.record-card {
+    margin-top: 25px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 24px;
+    padding: 23px 20px;
+    box-shadow: 0 6px 16px rgba(60,120,110,0.1);
+}
+
+.record-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #456C68;
+    margin-bottom: 5px;
+}
+
+.today {
+    font-size: 12px;
+    color: #94A9A0;
+    margin-bottom: 18px;
+}
+
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.record-item {
+    background: #F0F8EF;
+    border-radius: 13px;
+    padding: 13px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #52716A;
+}
+
+.record-time {
+    font-size: 11px;
+    color: #91AA9D;
+    white-space: nowrap;
+    margin-left: 8px;
+}
+
+.empty-record {
+    text-align: center;
+    background: #F3F8F2;
+    padding: 25px 10px;
+    border-radius: 15px;
+    color: #91A99B;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+/* フッター */
+
+.footer {
+    text-align: center;
+    padding: 30px 10px 10px;
+    font-size: 12px;
+    color: #648D80;
+    line-height: 2;
+}
+
+.footer span {
+    font-size: 20px;
+}
+
+/* スマホ対応 */
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    .main-card {
+        padding: 25px 17px;
+    }
+
+    .gacha-icon {
+        font-size: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- タイトル -->
+    <header class="header">
+        <div class="header-icon">🎸🌼</div>
+        <h1>お仕事ガチャ</h1>
+        <p class="subtitle">
+            ちょっとしたお仕事で、今日もいいお店づくり！
+        </p>
+    </header>
+
+
+    <!-- ガチャメイン -->
+    <main class="main-card">
+
+        <div class="gacha-icon">🎰</div>
+
+        <div class="main-message">
+            次のお仕事は何かな？
+        </div>
+
+        <div class="main-description">
+            暇な時間をちょっとした達成感に！<br>
+            ガチャを回して、お仕事に挑戦しよう！
+        </div>
+
+        <a href="work.html" class="gacha-button">
+            🎲 次のお仕事を引く！
+        </a>
+
+        <div class="button-note">
+            何が出るかはお楽しみ！
+        </div>
+
+    </main>
+
+
+    <!-- お仕事の記録 -->
+    <section class="record-card">
+
+        <div class="record-title">
+            📋 お仕事の記録
+        </div>
+
+        <div class="today" id="today"></div>
+
+        <div class="record-list" id="recordList">
+
+            <div class="empty-record">
+                <div class="empty-icon">🌱</div>
+                今日はまだ記録がありません。<br>
+                最初のお仕事に挑戦してみよう！
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- フッター -->
+    <footer class="footer">
+        <span>🌷 🌸 🌷</span><br>
+        小さな仕事が、大きな花になる。<br>
+        今日も一日おつかれさま！
+    </footer>
+
+</div>
+
+
+<script>
+
+// 今日の日付を表示
+const now = new Date();
+
+const dateText =
+    now.getFullYear() + '年' +
+    (now.getMonth() + 1) + '月' +
+    now.getDate() + '日';
+
+document.getElementById('today').textContent =
+    '📅 ' + dateText;
+
+
+// 今日のお仕事記録を読み込む
+function loadRecords() {
+
+    const recordList = document.getElementById('recordList');
+
+    // 保存された記録を取得
+    const records = JSON.parse(
+        localStorage.getItem('oshigotoRecords') || '[]'
+    );
+
+    // 今日の日付
+    const todayKey =
+        now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+
+    // 今日の記録だけを表示
+    const todayRecords = records.filter(record => {
+        return record.date === todayKey;
+    });
+
+    // 記録がない場合
+    if (todayRecords.length === 0) {
+
+        recordList.innerHTML = `
+            <div class="empty-record">
+                <div class="empty-icon">🌱</div>
+                今日はまだ記録がありません。<br>
+                最初のお仕事に挑戦してみよう！
+            </div>
+        `;
+
+        return;
+    }
+
+    // 新しい記録から順番に表示
+    recordList.innerHTML = '';
+
+    todayRecords.slice().reverse().forEach(record => {
+
+        const item = document.createElement('div');
+        item.className = 'record-item';
+
+        const name = document.createElement('span');
+        name.textContent = '🌸 ' + record.name;
+
+        const time = document.createElement('span');
+        time.className = 'record-time';
+        time.textContent = record.completedAt || '';
+
+        item.appendChild(name);
+        item.appendChild(time);
+
+        recordList.appendChild(item);
+
+    });
+
+}
+
+// ページを開いたときに記録を読み込む
+loadRecords();
+
+</script>
+
+</body>
+</html>
